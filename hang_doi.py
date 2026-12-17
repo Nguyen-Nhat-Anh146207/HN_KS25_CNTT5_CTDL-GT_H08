@@ -38,22 +38,52 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        # HOAN_THIEN
-        pass
+        node = Node(value)
+        if self.head is None:
+            self.head = node
+            self.tail = node
+        else:
+            self.tail.next = node
+            self.tail = node
+        self._size += 1
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        # HOAN_THIEN
-        pass
+        if self.head is None:
+            raise IndexError("hàng đợi rỗng")
+        value = self.head.value
+        self.head = self.head.next
+        self._size -= 1
+        if self.head is None:
+            self.tail = None
+        return value
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
         # HOAN_THIEN
-        pass
+        return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
         # PHA_2
-        pass
+        prev = None
+        curr = self.head
+        while curr is not None:
+            if curr.value == value:
+                if prev is None:
+                    # Bỏ node ở đầu hàng
+                    self.head = curr.next
+                else:
+                    # Bỏ node ở giữa hoặc cuối hàng
+                    prev.next = curr.next
+                if curr is self.tail:
+                    # Nếu bỏ node cuối (hoặc node duy nhất, lúc này prev là None)
+                    self.tail = prev
+                self._size -= 1
+                return True
+            prev = curr
+            curr = curr.next
+        return False
+       
